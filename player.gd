@@ -1,12 +1,22 @@
 extends CharacterBody2D
 
-const speed = 400.0
+signal punch
+signal kick
+
+const speed = 300.0
 var screen_size
 var default_color
 
 func _ready():
 	screen_size = get_viewport_rect().size
 	default_color = $ColorRect.color
+	position.x = screen_size.x / 2 - 100
+	position.y = screen_size.y / 2 - 20
+	hide()
+	
+func reset_position():
+	position.x = screen_size.x / 2 - 100
+	position.y = screen_size.y / 2 - 20
 
 func _physics_process(delta: float) -> void:
 	var velocity = Vector2.ZERO
@@ -32,4 +42,11 @@ func _physics_process(delta: float) -> void:
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
 
-	move_and_slide()
+	if (move_and_slide()):
+		if Input.is_action_pressed("punch"):
+			punch.emit()
+		if Input.is_action_pressed("kick"):
+			kick.emit()
+	else:
+		if Input.is_action_pressed("punch") || Input.is_action_pressed("kick"):
+			print('Maai')

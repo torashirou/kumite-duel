@@ -1,3 +1,24 @@
 [gd_scene format=3 uid="uid://cvw3c1mocjny8"]
 
-[node name="Node" type="Node" unique_id=426536133]
+[ext_resource type="Script" uid="uid://baqd6dco763lx" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cpvigkdpb0y0u" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://vko7u6d5nwgv" path="res://enemy.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://v2nr0o5y1g6e" path="res://hud.tscn" id="4_1bvp3"]
+
+[node name="Main" type="Node" unique_id=426536133]
+script = ExtResource("1_h2yge")
+
+[node name="Player" parent="." unique_id=1156825390 instance=ExtResource("1_ig7tw")]
+
+[node name="Enemy" parent="." unique_id=1829407236 instance=ExtResource("2_0xm2m")]
+
+[node name="HUD" parent="." unique_id=1463378318 instance=ExtResource("4_1bvp3")]
+
+[node name="FightTimer" type="Timer" parent="." unique_id=538686242]
+wait_time = 30.0
+one_shot = true
+
+[connection signal="kick" from="Player" to="." method="_on_player_kick"]
+[connection signal="punch" from="Player" to="." method="_on_player_punch"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]
+[connection signal="timeout" from="FightTimer" to="." method="_on_fight_timer_timeout"]
