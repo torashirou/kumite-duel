@@ -20,5 +20,6 @@ one_shot = true
 
 [connection signal="kick" from="Player" to="." method="_on_player_kick"]
 [connection signal="punch" from="Player" to="." method="_on_player_punch"]
+[connection signal="punch" from="Enemy" to="." method="_on_enemy_punch"]
 [connection signal="start_game" from="HUD" to="." method="new_game"]
 [connection signal="timeout" from="FightTimer" to="." method="_on_fight_timer_timeout"]

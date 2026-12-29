@@ -2,6 +2,10 @@ extends CanvasLayer
 
 signal start_game
 
+func start_timer():
+	$TimeLabel.show()
+	$GameTimer.start();
+
 func show_message(text):
 	$Message.text = text
 	$Message.show()
@@ -14,11 +18,14 @@ func update_score(playerScore, enemyScore):
 func _ready() -> void:
 	$Message.hide()
 	$ScoreLabel.hide()
+	$TimeLabel.hide()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	print($GameTimer.time_left)
+	if ($GameTimer.time_left > 0):
+		$TimeLabel.text = "%02d" % floor($GameTimer.time_left)
 
 
 func _on_start_button_pressed() -> void:

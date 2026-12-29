@@ -16,3 +16,7 @@ color = Color(0.7309456, 0.41588557, 0.59034854, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513467813]
 position = Vector2(20, 20)
 shape = SubResource("RectangleShape2D_3oulq")
+
+[node name="StateTimer" type="Timer" parent="." unique_id=723831481]
+wait_time = 3.0
+one_shot = true
